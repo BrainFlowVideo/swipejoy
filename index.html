@@ -403,6 +403,19 @@ input[type="time"].field::-webkit-datetime-edit{padding:0}
 .morecard p{font-size:12.5px;color:var(--muted)}
 .morecard .btn{flex:1 0 100%}
 .slots.tight{gap:3px}
+.prevbtn{margin-top:-4px}
+.pvbar{position:absolute;left:14px;right:14px;bottom:92px;z-index:9;display:flex;flex-direction:column;gap:9px;padding:12px 14px;border-radius:20px;font-size:13.5px;animation:viewIn .35s ease both}
+.pvbar b{font-size:14.5px}
+.pvprog{height:8px;border-radius:99px;background:var(--faint);overflow:hidden}
+.pvprog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--btn-a),var(--btn-b));transition:width .6s ease}
+.pvbtns{display:flex;gap:8px}
+.pvbtns .btn{flex:1;padding:11px 12px;font-size:14px}
+.pvbar.compact{flex-direction:row;align-items:center;gap:8px;padding:8px 10px;bottom:90px}
+.pvbar.compact .pvtop{flex:1;min-width:0;font-size:12px;line-height:1.25}
+.pvbar.compact .pvtop b{font-size:13px}
+.pvbar.compact .pvprog,.pvbar.compact .pvtop .fine,.pvbar.compact .pvtop br{display:none}
+.pvbar.compact .pvbtns{flex:none}
+.pvbar.compact .pvbtns .btn{flex:none;padding:8px 10px;font-size:12px}
 .grouph{margin-top:6px}
 .swlabel{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:30px;line-height:1;font-weight:400;z-index:1}
 
@@ -597,7 +610,7 @@ var KEY = 'swipejoy:v1';
 var DEFAULT = { onboarded:false, name:'', mantra:'', reminderTime:'08:00', reminderOn:false, notifPerm:'default', lastNotified:null, theme:'system',
   streak:0, bestStreak:0, lastCompleted:null, completedDays:[], totalHearts:0, history:[],
   points:0, lifetimePoints:0, pointsInit:false, welcome:0, freezes:0, frozenDays:[],
-  owned:['deck:classic','theme:sunrise'], shopV2:false, activeDeck:'classic', activePalette:'sunrise', activeBadge:null, notice:null,
+  owned:['deck:classic','theme:sunrise'], shopV2:false, themesV3:false, activeDeck:'classic', activePalette:'sunrise', activeBadge:null, notice:null,
   today:{ date:null, hearts:[], pos:0, done:false, earned:0, breakdown:null } };
 function load(){ try { var raw = localStorage.getItem(KEY); if (raw) return Object.assign({}, DEFAULT, JSON.parse(raw)); } catch(e){} return Object.assign({}, DEFAULT); }
 function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
@@ -618,6 +631,14 @@ function migrate(p){
     if ((n.freezes || 0) > 0) { if (owned.indexOf('badge:frost') < 0) owned.push('badge:frost'); if (!n.activeBadge) n.activeBadge = 'frost'; }
     if (refund > 0) { n.notice = { type:'refund', amount:refund }; }
     n.owned = owned; n.points = pts + refund; n.shopV2 = true;
+  }
+  // Rose Quartz and Golden Hour retired: refund and fall back to Sunrise.
+  if (!n.themesV3) {
+    var ow = (n.owned || []).slice(), back = 0, GONE = { rose:100, golden:150 };
+    Object.keys(GONE).forEach(function(id){ var i = ow.indexOf('theme:' + id); if (i >= 0) { ow.splice(i, 1); back += GONE[id]; } });
+    if (GONE[n.activePalette] !== undefined) n.activePalette = 'sunrise';
+    if (back > 0) { n.points = (n.points || 0) + back; n.notice = (n.notice && n.notice.type === 'refund') ? { type:'refund', amount:n.notice.amount + back } : { type:'refund', amount:back }; }
+    n.owned = ow; n.themesV3 = true;
   }
   return n;
 }
@@ -710,14 +731,6 @@ var PALETTES = {
     ['#0b0d2a','#2a1b63','#6c4fb3','#060718','rgba(187,168,247,.4)','#bba8f7','#d9c8ff','#9fd0ff','#e5d6ff','#9d8cf2'],
     ['#f3eeff','#e3dafc','#cfc3f3','#e6defa','rgba(150,120,230,.35)','#9d8cf2','#6a4bc4','#5b6fd6','#d9ccff','#a897f5'],
     ['#130f3a','#3a2a85','#7d63c9','#d8c6ff']),
-  rose: pal('Rose Quartz', 100,
-    ['#240b24','#5a1f50','#b44d78','#12061a','rgba(255,160,190,.42)','#ff9bbb','#ffd9b0','#e6a8f0','#ffe1c2','#ff8fb4'],
-    ['#fff0f3','#ffd9e4','#f6bcd3','#fbe3ea','rgba(255,120,160,.35)','#f0719a','#b04a2f','#a84fb4','#ffe0c8','#ff9fbf'],
-    ['#2c0f33','#7a2a68','#d9628c','#ffc7a0']),
-  golden: pal('Golden Hour', 150,
-    ['#1b0f2e','#5a2a4a','#c76a3a','#0e0618','rgba(255,170,90,.42)','#ffb066','#ffd98a','#ffb8a8','#ffe7a0','#ff9a5c'],
-    ['#fff3df','#ffe0b8','#f8c392','#f6e4cc','rgba(255,150,70,.35)','#f08c4a','#a85a0a','#c45a5a','#ffe7a8','#ffab70'],
-    ['#261038','#6b2c52','#d4743e','#ffcf7d']),
   sea: pal('Sea Glass', 150,
     ['#06161f','#0f3d4a','#2f8f86','#030c12','rgba(120,230,200,.35)','#7de3c8','#f2e6a8','#8fd0ff','#d9f7e6','#6fd8c0'],
     ['#eefaf5','#d2f1e6','#aee2d2','#dff3ec','rgba(80,200,170,.35)','#4fc3a6','#2e7a63','#3a82b8','#d6f7e8','#7ddcc3'],
@@ -788,6 +801,7 @@ var ICONS = {
   tiktok:'<path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>',
   share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
   chev:'<path d="m9 18 6-6-6-6"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   snow:'<line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>',
   bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
   lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -962,7 +976,7 @@ function Notices(props){
     list.push(html`<div key="n" className="notice glass" role="status"><span className="ic ice"><${Icon} n="snow" size=${17}/></span><span>${s.notice.count > 1 ? s.notice.count + ' Frost Shield charges were used' : 'A streak freeze was used'} to keep your ${s.streak}-day streak alive.</span><button type="button" onClick=${function(){ update({ notice:null }); }}>Got it</button></div>`);
   }
   if (s.notice && s.notice.type === 'refund') {
-    list.push(html`<div key="r" className="notice glass" role="status"><span className="ic"><${JoyCoin} size=${22}/></span><span>The old decks have been replaced with new ones. We returned ${s.notice.amount} Joy Points so you can pick your favorites.</span><button type="button" className="go" onClick=${function(){ update({ notice:null }); props.onShop(); }}>Shop</button><button type="button" onClick=${function(){ update({ notice:null }); }}>Later</button></div>`);
+    list.push(html`<div key="r" className="notice glass" role="status"><span className="ic"><${JoyCoin} size=${22}/></span><span>Some shop items were retired and replaced with new ones. We returned ${s.notice.amount} Joy Points so you can pick your favorites.</span><button type="button" className="go" onClick=${function(){ update({ notice:null }); props.onShop(); }}>Shop</button><button type="button" onClick=${function(){ update({ notice:null }); }}>Later</button></div>`);
   }
   if (s.notice && s.notice.type === 'unarmed') {
     list.push(html`<div key="u" className="notice glass" role="status"><span className="ic ice"><${Icon} n="snow" size=${17}/></span><span>Your streak reset because the Frost Shield badge was not worn. Wear it to arm your charges next time.</span><button type="button" onClick=${function(){ update({ notice:null }); }}>Got it</button></div>`);
@@ -1258,6 +1272,7 @@ function Shop(props){
         <div className="swatch" style=${{ background:'radial-gradient(80% 60% at 50% 100%,'+v['--glow']+'aa,transparent 70%),linear-gradient(170deg,'+v['--bg0']+','+v['--bg1']+' 55%,'+v['--bg2']+')' }} aria-hidden="true">${p.skin ? html`<b className="swlabel" style=${{ fontFamily:v['--display'], color:v['--text'] }}>Aa</b>` : null}<i style=${{ background:v['--gold'] }}></i></div>
         <h3>${p.name}</h3>
         ${buyBtn('theme', id, p.cost, p.name, { active:active })}
+        ${!owns('theme:' + id) && p.cost > 0 ? html`<button type="button" className=${'btn btn-ghost sbtn prevbtn'+(props.pv === id ? ' on' : '')} onClick=${function(){ props.onPreview(props.pv === id ? null : id); }}><${Icon} n="eye" size=${16}/>${props.pv === id ? 'Previewing' : 'Preview'}</button>` : null}
       </div>`;
     };
     var ids = Object.keys(PALETTES);
@@ -1266,7 +1281,7 @@ function Shop(props){
       <div className="grid2">${ids.filter(function(i){ return !PALETTES[i].skin; }).map(tile)}</div>
       <span className="eyebrow grouph">Bold styles</span>
       <div className="grid2">${ids.filter(function(i){ return !!PALETTES[i].skin; }).map(tile)}</div>
-      <p className="fine">Soft glow themes follow light and dark mode and recolor your share card. Bold styles bring their own fonts, shapes and look, so they stay the same in either mode.</p>
+      <p className="fine">Tap Preview to try any theme on the whole app before you spend a point. Soft glow themes follow light and dark mode and recolor your share card. Bold styles bring their own fonts, shapes and look, so they stay the same in either mode.</p>
     </div>`;
   } else {
     var worn = s.activeBadge === 'frost', held = s.freezes || 0;
@@ -1563,11 +1578,12 @@ function InstallHint(){
 function App(){
   var a = useState(function(){ return normalize(migrate(load())); }), s = a[0], setS = a[1];
   var tb = useState('today'), tab = tb[0], setTab = tb[1];
+  var pvs = useState(null), pv = pvs[0], setPv = pvs[1];
   var nw = useState(Date.now()), now = nw[0], setNow = nw[1];
   var update = useCallback(function(patch){
     setS(function(p){ var n = Object.assign({}, p, typeof patch === 'function' ? patch(p) : patch); save(n); return n; });
   }, []);
-  var reset = function(){ try { localStorage.removeItem(KEY); } catch(e){} setS(normalize(Object.assign({}, DEFAULT, { pointsInit:true }))); setTab('today'); };
+  var reset = function(){ setPv(null); try { localStorage.removeItem(KEY); } catch(e){} setS(normalize(Object.assign({}, DEFAULT, { pointsInit:true }))); setTab('today'); };
 
   useEffect(function(){ var id = setInterval(function(){ setNow(Date.now()); }, 1000); return function(){ clearInterval(id); }; }, []);
   useEffect(function(){ var m = document.querySelector('.screen'); if (m) m.scrollTop = 0; }, [tab]);
@@ -1581,8 +1597,9 @@ function App(){
     var apply = function(){
       PALETTE_KEYS.forEach(function(k){ root.style.removeProperty(k); });
       root.removeAttribute('data-skin');
-      var p = PALETTES[s.activePalette || 'sunrise'];
-      if (!p || s.activePalette === 'sunrise' || !p.light) return;
+      var pid = pv || s.activePalette || 'sunrise';
+      var p = PALETTES[pid];
+      if (!p || pid === 'sunrise' || !p.light) return;
       if (p.skin) root.setAttribute('data-skin', p.skin);
       var dark = s.theme === 'dark' || (s.theme !== 'light' && (!window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches));
       var vals = dark ? p.dark : p.light;
@@ -1591,7 +1608,7 @@ function App(){
     apply();
     var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
     if (mq && mq.addEventListener) { mq.addEventListener('change', apply); return function(){ mq.removeEventListener('change', apply); }; }
-  }, [s.activePalette, s.theme]);
+  }, [s.activePalette, s.theme, pv]);
   useEffect(function(){
     if (!s.reminderOn) return;
     var id = setInterval(function(){
@@ -1654,7 +1671,7 @@ function App(){
           ${tab === 'today'
             ? ((s.today.done && !(s.today.more && s.today.hearts.length < dailyCap(s))) ? html`<${Complete} key="done" s=${s} now=${now} update=${update} onShop=${goShop}/>` : html`<${Session} key="session" s=${s} update=${update} now=${now} onShop=${goShop}/>`)
             : tab === 'shop'
-              ? html`<${Shop} key="shop" s=${s} onBuy=${buy} onEquip=${equip}/>`
+              ? html`<${Shop} key="shop" s=${s} onBuy=${buy} onEquip=${equip} pv=${pv} onPreview=${setPv}/>`
               : tab === 'stats'
               ? html`<${Stats} key="stats" s=${s} now=${now} onBack=${function(){ setTab('profile'); }}/>`
               : html`<${Profile} key="profile" s=${s} update=${update} onReset=${reset} onOpenStats=${function(){ setTab('stats'); }}/>`}
@@ -1665,6 +1682,17 @@ function App(){
           <button type="button" className="tab" aria-current=${tab==='shop'?'page':undefined} onClick=${function(){ setTab('shop'); }}><${Icon} n="bag" size=${22}/>Joy Shop</button>
           <button type="button" className="tab" aria-current=${(tab==='profile'||tab==='stats')?'page':undefined} onClick=${function(){ setTab('profile'); }}><${Icon} n="user" size=${22}/>My Profile</button>
         </nav>`}
+    ${pv && PALETTES[pv] ? (function(){
+      var pp = PALETTES[pv], have = s.points || 0, need = pp.cost - have, pct = Math.min(100, Math.round(have / pp.cost * 100));
+      return html`<div className=${'pvbar glass' + (tab === 'today' ? ' compact' : '')} role="status">
+        <div className="pvtop"><span><b>Previewing ${pp.name}</b><br/><span className="fine">${need <= 0 ? 'You have enough Joy Points to make it yours.' : need + ' more Joy Points to unlock it.'}</span></span></div>
+        ${need > 0 ? html`<div className="pvprog" aria-hidden="true"><i style=${{ width:pct + '%' }}></i></div>` : null}
+        <div className="pvbtns">
+          <button type="button" className="btn btn-ghost" onClick=${function(){ setPv(null); }}>Exit preview</button>
+          ${need <= 0 ? html`<button type="button" className="btn btn-primary" onClick=${function(){ buy('theme', pv, pp.cost); setPv(null); }}><${JoyCoin} size=${16}/>Unlock · ${pp.cost}</button>` : html`<button type="button" className="btn btn-primary" onClick=${function(){ setPv(null); setTab('today'); }}>Earn points</button>`}
+        </div>
+      </div>`;
+    })() : null}
   </div>`;
 }
 
