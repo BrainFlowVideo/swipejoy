@@ -15,7 +15,7 @@
 <title>SwipeJoy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Figtree:wght@400;500;600;700&family=Limelight&family=Cormorant+Garamond:wght@500;600;700&family=Bowlby+One&family=Nunito:wght@600;700;800&family=Audiowide&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
@@ -394,6 +394,96 @@ input[type="time"].field::-webkit-datetime-edit{padding:0}
 @keyframes boughtGlow{0%{box-shadow:0 0 0 0 var(--glow)}30%{box-shadow:0 0 0 6px var(--glow),0 0 40px 6px var(--glow)}100%{box-shadow:0 0 0 0 transparent}}
 .day.frozen{background:linear-gradient(140deg,#cfeeff,#8fc7ff);color:#10315a}
 .snowy{position:absolute;top:2px;right:2px;display:grid;place-items:center;color:#10315a}
+/* ---------- boosts, frost shield, bonus round ---------- */
+.bvis{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:30px;line-height:1;color:var(--btn-ink);background:linear-gradient(140deg,var(--btn-a),var(--btn-b));box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.morecard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:22px}
+.morecard .bvis{width:46px;height:46px;font-size:24px}
+.morecard>div:nth-child(2){flex:1;min-width:0}
+.morecard b{display:block;font-size:14.5px}
+.morecard p{font-size:12.5px;color:var(--muted)}
+.morecard .btn{flex:1 0 100%}
+.slots.tight{gap:3px}
+.grouph{margin-top:6px}
+.swlabel{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:30px;line-height:1;font-weight:400;z-index:1}
+
+/* ---------- bold style themes ---------- */
+html[data-skin]{--sk-r:22px;--sk-p:999px}
+html[data-skin] .glass,html[data-skin] .field,html[data-skin] .switch,html[data-skin] .nudge,html[data-skin] .nav,html[data-skin] .msg,html[data-skin] .seg{border-radius:var(--sk-r)}
+html[data-skin] .btn,html[data-skin] .tab,html[data-skin] .seg button,html[data-skin] .streak,html[data-skin] .progress,html[data-skin] .soc,html[data-skin] .wfz,html[data-skin] .unlock,html[data-skin] .backbtn{border-radius:var(--sk-p)}
+
+/* Art Deco: black, emerald and gold, sunburst rays, double-ruled frames */
+html[data-skin=deco]{--sk-r:4px;--sk-p:3px}
+html[data-skin=deco] .app{background:linear-gradient(180deg,var(--bg0) 0%,transparent 36%),repeating-conic-gradient(from 270deg at 50% 112%,rgba(224,189,74,.17) 0 4.5deg,transparent 4.5deg 9deg),radial-gradient(90% 46% at 50% 102%,var(--glowsoft),transparent 72%),linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 55%,var(--bg2) 100%)}
+html[data-skin=deco] .glass{box-shadow:0 0 0 3px var(--bg1),0 0 0 4px var(--glass-b),0 14px 30px -14px var(--shadow);margin-left:4px;margin-right:4px}
+html[data-skin=deco] .nav,html[data-skin=deco] .progress,html[data-skin=deco] .streak,html[data-skin=deco] .soc,html[data-skin=deco] .wfz,html[data-skin=deco] .seg{margin-left:0;margin-right:0}
+html[data-skin=deco] .nav{margin:0 20px 14px}
+html[data-skin=deco] .chips,html[data-skin=memphis] .chips{gap:14px}
+html[data-skin=deco] .card{border-radius:90px 90px 3px 3px;box-shadow:0 0 0 3px var(--bg1),0 0 0 4px var(--glass-b),0 30px 50px -24px var(--shadow)}
+html[data-skin=deco] .card::before{border-radius:82px 82px 1px 1px;opacity:.75}
+html[data-skin=deco] .tally,html[data-skin=deco] .share{border-radius:90px 90px 3px 3px}
+html[data-skin=deco] .tally::before{border-radius:82px 82px 1px 1px}
+html[data-skin=deco] .aff{font-size:clamp(19px,5.4vw,23px);line-height:1.3}
+html[data-skin=deco] .greet{font-size:23px}
+html[data-skin=deco] .btn,html[data-skin=deco] .tab,html[data-skin=deco] .seg button{text-transform:uppercase;letter-spacing:.08em}
+html[data-skin=deco] .tab{font-size:10px;padding:9px 2px}
+html[data-skin=deco] .btn{font-size:14px}
+html[data-skin=deco] .btn-primary{border:1px solid #fff3b8}
+
+/* Art Nouveau: sage, cream and gold, whiplash curves, leaf-shaped corners */
+html[data-skin=nouveau]{--sk-r:32px 8px 32px 8px;--sk-p:999px}
+html[data-skin=nouveau] .app{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 880' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%239a6a14' stroke-opacity='.3' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M-10 120C70 60 110 190 190 140S330 20 440 90'/%3E%3Cpath d='M-10 162C60 112 120 232 200 182S340 72 440 132'/%3E%3Cpath d='M440 650C360 610 330 730 250 710S110 600 -10 690'/%3E%3Cpath d='M440 692C370 662 340 772 260 752S120 652 -10 732'/%3E%3Cpath d='M30 300C90 340 40 420 100 470'/%3E%3Cpath d='M400 380C340 420 390 500 330 550'/%3E%3C/g%3E%3Cg fill='%239a6a14' fill-opacity='.14'%3E%3Cpath d='M60 790c-30-60 20-110 60-130 10 60-10 110-60 130z'/%3E%3Cpath d='M370 190c30-50-10-100-50-120-10 55 10 100 50 120z'/%3E%3Cpath d='M390 800c-10-50 30-90 60-100-6 50-20 84-60 100z'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(90% 46% at 50% 102%,var(--glowsoft),transparent 72%),linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 52%,var(--bg2) 100%)}
+html[data-skin=nouveau] .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 28px -16px var(--shadow)}
+html[data-skin=nouveau] .card{border-radius:200px 200px 44px 44px;border-width:2px;box-shadow:0 30px 50px -26px var(--shadow)}
+html[data-skin=nouveau] .card::before{border-width:2px;opacity:.7}
+html[data-skin=nouveau] .aff{font-weight:600;font-size:clamp(24px,7vw,30px);line-height:1.15;letter-spacing:0}
+html[data-skin=nouveau] .greet{font-weight:600;font-size:31px}
+html[data-skin=nouveau] .item h3,html[data-skin=nouveau] .sec h3,html[data-skin=nouveau] .bf h3{font-weight:600}
+html[data-skin=nouveau] .bgart{opacity:.55}
+
+/* Memphis: flat teal, thick black outlines, hard shadows, confetti */
+html[data-skin=memphis]{--sk-r:14px;--sk-p:12px}
+html[data-skin=memphis] .app{background:linear-gradient(rgba(47,209,193,.62),rgba(47,209,193,.62)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230' viewBox='0 0 230 230'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 40l22-38 22 38z' stroke='%23ffd23f' stroke-width='6'/%3E%3Cpath d='M120 30q10-18 20 0t20 0 20 0 20 0' stroke='%23ff3d8b' stroke-width='6'/%3E%3Ccircle cx='190' cy='100' r='15' stroke='%235a3df0' stroke-width='6'/%3E%3Cpath d='M40 120q10-18 20 0t20 0 20 0' stroke='%23111' stroke-width='5'/%3E%3Cpath d='M130 170l22-38 22 38z' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M200 200l20 0M210 190l0 20' stroke='%23ffd23f' stroke-width='6'/%3E%3C/g%3E%3Cg fill='%23111'%3E%3Ccircle cx='95' cy='85' r='6'/%3E%3Ccircle cx='30' cy='200' r='6'/%3E%3Ccircle cx='170' cy='20' r='5'/%3E%3C/g%3E%3Cg fill='%23ff3d8b'%3E%3Ccircle cx='75' cy='190' r='9'/%3E%3C/g%3E%3Cg fill='%235a3df0'%3E%3Crect x='195' y='150' width='14' height='14' transform='rotate(20 202 157)'/%3E%3C/g%3E%3C/svg%3E") 0 0/230px 230px,linear-gradient(180deg,var(--bg0),var(--bg1))}
+html[data-skin=memphis] .bgart{display:none}
+html[data-skin=memphis] .glass{border:3px solid #111;box-shadow:5px 5px 0 #111;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-skin=memphis] .card{border:3px solid #111;border-radius:150px 150px 18px 18px;box-shadow:8px 8px 0 #111;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(165deg,var(--card-a),var(--card-b))}
+html[data-skin=memphis] .card::before{border:3px dashed var(--gold);border-radius:140px 140px 10px 10px;opacity:1;inset:10px}
+html[data-skin=memphis] .tally,html[data-skin=memphis] .share{border:3px solid #111;box-shadow:8px 8px 0 #111}
+html[data-skin=memphis] .btn-primary,html[data-skin=memphis] .btn-ghost{border:3px solid #111;box-shadow:4px 4px 0 #111}
+html[data-skin=memphis] .tab[aria-current="page"],html[data-skin=memphis] .seg button[aria-pressed="true"]{border:2px solid #111;box-shadow:3px 3px 0 #111}
+html[data-skin=memphis] .heartbtn{border:3px solid #111;box-shadow:5px 5px 0 #111}
+html[data-skin=memphis] .passbtn{box-shadow:4px 4px 0 #111}
+html[data-skin=memphis] .aff{font-size:clamp(17px,5vw,21px);line-height:1.25}
+html[data-skin=memphis] .greet{font-size:22px}
+html[data-skin=memphis] .wnum,html[data-skin=memphis] .rtotal{font-size:38px}
+html[data-skin=memphis] .bignum{font-size:54px}
+html[data-skin=memphis] .clock{font-size:34px}
+
+/* Frutiger Aero: sky, bubbles, glossy glass, grassy hill */
+html[data-skin=frutiger]{--sk-r:26px;--sk-p:999px}
+html[data-skin=frutiger] .app{background:radial-gradient(circle 46px at 82% 15%,rgba(255,255,255,.08) 0,rgba(255,255,255,.2) 68%,rgba(255,255,255,.75) 95%,transparent 100%),radial-gradient(circle 9px at calc(82% - 16px) calc(15% - 18px),rgba(255,255,255,.95),transparent),radial-gradient(circle 26px at 12% 30%,rgba(255,255,255,.08) 0,rgba(255,255,255,.2) 68%,rgba(255,255,255,.7) 95%,transparent 100%),radial-gradient(circle 60px at 90% 58%,rgba(255,255,255,.06) 0,rgba(255,255,255,.16) 68%,rgba(255,255,255,.65) 95%,transparent 100%),radial-gradient(circle 20px at 20% 70%,rgba(255,255,255,.08) 0,rgba(255,255,255,.2) 68%,rgba(255,255,255,.7) 95%,transparent 100%),radial-gradient(120% 36% at 50% 0%,rgba(255,255,255,.6),transparent 70%),radial-gradient(150% 34% at 50% 112%,#46b83a 0 56%,transparent 57%),linear-gradient(180deg,var(--bg0),var(--bg1) 55%,var(--bg2))}
+html[data-skin=frutiger] .glass{background:linear-gradient(180deg,rgba(255,255,255,.8) 0,rgba(255,255,255,.42) 49%,rgba(255,255,255,.3) 51%,rgba(255,255,255,.55) 100%);box-shadow:inset 0 1px 0 #fff,0 12px 24px -12px rgba(10,110,170,.6)}
+html[data-skin=frutiger] .card{background:linear-gradient(180deg,rgba(255,255,255,.9) 0,rgba(255,255,255,.55) 50%,rgba(255,255,255,.4) 100%);border:2px solid #fff;box-shadow:inset 0 2px 0 #fff,0 28px 46px -22px rgba(10,110,170,.7)}
+html[data-skin=frutiger] .card::before{border-color:var(--lav);opacity:.35}
+html[data-skin=frutiger] .btn-primary,html[data-skin=frutiger] .tab[aria-current="page"],html[data-skin=frutiger] .seg button[aria-pressed="true"]{background-image:linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 52%),linear-gradient(120deg,var(--btn-a),var(--btn-b));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 10px 20px -10px #1a8f6a}
+html[data-skin=frutiger] .aff{font-weight:700;font-size:clamp(21px,6vw,26px);line-height:1.2;letter-spacing:0}
+html[data-skin=frutiger] .greet,html[data-skin=frutiger] .wnum,html[data-skin=frutiger] .rtotal,html[data-skin=frutiger] .clock,html[data-skin=frutiger] .bignum{font-weight:800}
+html[data-skin=frutiger] .bgart{opacity:.3}
+html[data-skin=frutiger] .nav{box-shadow:inset 0 1px 0 #fff,0 10px 24px -10px rgba(10,110,170,.6)}
+
+/* Y2K: icy chrome, hot pink and electric blue, sparkles */
+html[data-skin=y2k]{--sk-r:22px;--sk-p:999px}
+html[data-skin=y2k] .app{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cpath d='M40 18c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20z' fill='%23fff' fill-opacity='.95'/%3E%3Cpath d='M130 92c1.6 11 4.5 14 15 15.5-10.5 1.6-13.4 4.5-15 15.5-1.6-11-4.5-14-15-15.5 10.5-1.6 13.4-4.5 15-15.5z' fill='%23ff2fa4' fill-opacity='.55'/%3E%3Cpath d='M82 126c1.2 8 3.4 10 11 11.2-7.6 1.2-9.8 3.2-11 11.2-1.2-8-3.4-10-11-11.2 7.6-1.2 9.8-3.2 11-11.2z' fill='%232f6bff' fill-opacity='.55'/%3E%3Ccircle cx='142' cy='34' r='3' fill='%23fff'/%3E%3Ccircle cx='20' cy='110' r='2.5' fill='%232f6bff' fill-opacity='.6'/%3E%3C/svg%3E") 0 0/170px 170px,radial-gradient(circle at 12% 6%,rgba(255,255,255,.9),transparent 32%),linear-gradient(160deg,#cfe0ff 0%,var(--bg1) 38%,var(--bg2) 72%,#c8f1ff 100%)}
+html[data-skin=y2k] .glass{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(205,222,255,.5) 55%,rgba(255,228,250,.75));border:2px solid #fff;box-shadow:0 0 0 1px rgba(47,107,255,.5),0 12px 28px -12px rgba(255,47,164,.55),inset 0 2px 0 #fff}
+html[data-skin=y2k] .card{border:3px solid #fff;border-radius:70px 70px 28px 28px;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(214,226,255,.6) 55%,rgba(255,224,248,.8));box-shadow:0 0 0 1.5px #2f6bff,0 0 38px -2px rgba(255,47,164,.55)}
+html[data-skin=y2k] .card::before{border-radius:60px 60px 18px 18px;border-style:dashed;opacity:.7}
+html[data-skin=y2k] .tally,html[data-skin=y2k] .share{border-radius:70px 70px 28px 28px}
+html[data-skin=y2k] .tally::before{border-radius:60px 60px 18px 18px}
+html[data-skin=y2k] .btn-primary,html[data-skin=y2k] .tab[aria-current="page"],html[data-skin=y2k] .seg button[aria-pressed="true"]{background-image:linear-gradient(180deg,#ffd6f4 0,#ff7ad9 46%,#6f93ff 100%);border:2px solid #fff;box-shadow:0 0 0 1px #2f6bff,0 10px 22px -8px #ff2fa4}
+html[data-skin=y2k] .aff{font-size:clamp(17px,5vw,21px);line-height:1.3;letter-spacing:0}
+html[data-skin=y2k] .greet{font-size:22px}
+html[data-skin=y2k] .wnum,html[data-skin=y2k] .rtotal{font-size:38px}
+html[data-skin=y2k] .bignum{font-size:54px}
+html[data-skin=y2k] .clock{font-size:34px}
 @media (max-height:720px){.greet{font-size:23px}.hint{display:none}.heartbtn{width:72px;height:72px}.passbtn{width:52px;height:52px}.screen{gap:12px}.view{gap:12px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -449,23 +539,26 @@ var HEART_PTS = 3, DAILY_PTS = 5, FREEZE_COST = 60, FREEZE_MAX = 2;
 var MILESTONES = { 3:50, 7:100, 30:500, 100:2000 };
 function multFor(streak){ return streak >= 30 ? 5 : streak >= 14 ? 3 : streak >= 7 ? 2 : streak >= 3 ? 1.5 : 1; }
 
-/* ---- decks: four new 100-card decks, plus a Gratitude Garden pulled from the classic set ---- */
+/* ---- decks: five practical 100-card decks (10 openers x 10 endings each) ---- */
 function mkDeck(name, stems, ends){ var out = []; stems.forEach(function(a){ ends.forEach(function(e){ out.push({ text: a + " " + e + ".", theme: name }); }); }); return out; }
+var BOOST_COST = { 5:200, 7:400 };
 var DECK_POOLS = {
   classic: ALL,
-  garden: ALL.filter(function(c){ return c.theme === "Gratitude" || c.theme === "Kindness"; }),
-  morning: mkDeck("Morning Glow",
-    ["This morning I choose to","As the day begins, I will","With the sunrise, I get to","I wake up ready to","Today I am excited to","With my first breath, I choose to","I greet the morning and promise to","The new day invites me to","I step into today ready to","Right now I am ready to"],
-    ["begin with a gentle heart","move at a pace that feels good","notice one beautiful thing","do what matters most","speak kindly to myself","welcome whatever comes","take a deep, easy breath","make room for joy","trust my own timing","let the light in"]),
-  evening: mkDeck("Evening Exhale",
-    ["Tonight I give myself permission to","As the day winds down, I am free to","With every slow breath, I am ready to","I close this day and choose to","Before I sleep, I promise to","The evening invites me to","I have done enough today, so I can","As the stars come out, I am able to","In the quiet of tonight, I get to","I end today by choosing to"],
-    ["let the day go","rest without guilt","soften my shoulders","release what I cannot change","be proud of how far I have come","breathe out the worries","feel grateful for small things","drift into peaceful sleep","forgive myself for any mistakes","welcome the stillness"]),
-  brave: mkDeck("Brave Heart",
-    ["I have the courage to","I am strong enough to","I trust myself to","I am brave enough to","Even when I am nervous, I can","I give myself credit for daring to","My heart is bold enough to","I am proud that I get to","One step at a time, I will","I do not need permission to"],
-    ["take up space","try something new","ask for what I want","say what I really feel","start before I feel ready","walk away from what hurts","stand tall in who I am","make my own path","bet on my dreams","begin again today"]),
-  selflove: mkDeck("Self-Love Notes",
-    ["I love","I appreciate","I am proud of","I honor","I celebrate","I cherish","I admire","I respect","I am grateful for","I embrace"],
-    ["the way I care for others","my gentle heart","how far I have come","my quirky sense of humor","the person I am becoming","my own unique rhythm","the softness in my voice","my curious mind","all the parts of me","my strength and my sensitivity"])
+  soulmate: mkDeck("Soul Mate",
+    ["I am ready to","I deserve to","I am worthy and I get to","Every day I choose to","I have the courage to","I am excited to","I am learning to","I give myself permission to","Today I am willing to","I trust myself to"],
+    ["attract a love that feels safe and kind","welcome a partner who chooses me fully","love myself as deeply as I wish to be loved","meet my person at exactly the right time","share my life with someone who sees my light","receive love without fear","build a partnership rooted in respect and joy","trust that my person is on their way","become the kind of love I want to find","feel calm and certain about the love coming to me"]),
+  wealth: mkDeck("Abundance",
+    ["I am ready to","I deserve to","I am worthy and I get to","Every day I choose to","I have the courage to","I am excited to","I am learning to","I give myself permission to","Today I am willing to","I trust myself to"],
+    ["welcome money into my life with ease","receive more than I expected","make wise choices with what I earn","grow my income with joy","celebrate every dollar that comes to me","see opportunity in everyday moments","be generous because I have plenty","build lasting security for myself","believe in my own prosperity","let abundance flow through me"]),
+  confidence: mkDeck("Confidence",
+    ["I am ready to","I deserve to","I am worthy and I get to","Every day I choose to","I have the courage to","I am excited to","I am learning to","I give myself permission to","Today I am willing to","I trust myself to"],
+    ["speak up and be heard","trust my own voice","walk into any room with my head high","take up space without apology","believe in what I bring","say no without guilt","try even when I feel unsure","let my work and ideas shine","back myself completely","be proud of who I am"]),
+  miracle: mkDeck("Miracle Morning",
+    ["This morning I am ready to","This morning I choose to","As the sun rises, I get to","With my first breath, I choose to","I wake up excited to","I rise today ready to","Today I give myself permission to","I am grateful that I get to","I begin this day willing to","I wake up knowing I am able to"],
+    ["begin today with a quiet mind","breathe deeply and set my intention","move my body with gratitude","start my day with purpose","greet the sunrise with thanks","visualize my best day","treat the first hour as a gift to myself","choose energy over autopilot","plant one good thought before I check my phone","step into today on my own terms"]),
+  body: mkDeck("Self Love",
+    ["I am ready to","I deserve to","I am worthy and I get to","Every day I choose to","I have the courage to","I am excited to","I am learning to","I give myself permission to","Today I am willing to","I trust myself to"],
+    ["treat my body with kindness","thank my body for all it does","move in ways that feel good","nourish myself without guilt","rest when my body asks","speak gently about my reflection","celebrate my body as it is today","wear what makes me feel beautiful","take up space in my own skin","love every soft and strong part of me"])
 };
 //#ENDDATA
 
@@ -487,6 +580,9 @@ var hello = function(now){ var h = new Date(now).getHours(); return h<12 ? 'Good
 
 function hashStr(str){ var h = 1779033703 ^ str.length; for (var i=0;i<str.length;i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h<<13 | h>>>19; } return h>>>0; }
 function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a>>>15, 1 | a); t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t; return ((t ^ t>>>14)>>>0) / 4294967296; }; }
+/* Hearts allowed per day: 3 by default, 5 or 7 with a Boost from the Joy Shop. */
+function dailyCap(p){ var o = p.owned || []; return o.indexOf('boost:7') >= 0 ? 7 : o.indexOf('boost:5') >= 0 ? 5 : 3; }
+
 function buildDeck(key, deckId){
   deckId = deckId || 'classic';
   var pool = DECK_POOLS[deckId] || ALL;
@@ -501,7 +597,7 @@ var KEY = 'swipejoy:v1';
 var DEFAULT = { onboarded:false, name:'', mantra:'', reminderTime:'08:00', reminderOn:false, notifPerm:'default', lastNotified:null, theme:'system',
   streak:0, bestStreak:0, lastCompleted:null, completedDays:[], totalHearts:0, history:[],
   points:0, lifetimePoints:0, pointsInit:false, welcome:0, freezes:0, frozenDays:[],
-  owned:['deck:classic','theme:sunrise'], activeDeck:'classic', activePalette:'sunrise', activeBadge:null, notice:null,
+  owned:['deck:classic','theme:sunrise'], shopV2:false, activeDeck:'classic', activePalette:'sunrise', activeBadge:null, notice:null,
   today:{ date:null, hearts:[], pos:0, done:false, earned:0, breakdown:null } };
 function load(){ try { var raw = localStorage.getItem(KEY); if (raw) return Object.assign({}, DEFAULT, JSON.parse(raw)); } catch(e){} return Object.assign({}, DEFAULT); }
 function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
@@ -512,6 +608,16 @@ function migrate(p){
   if (!n.pointsInit) {
     var start = (n.totalHearts || 0) * HEART_PTS + (n.completedDays || []).length * DAILY_PTS;
     n.points = start; n.lifetimePoints = start; n.welcome = start; n.pointsInit = true;
+  }
+  // Shop update: old decks retire (refunded), and freezes become the Frost Shield badge.
+  if (!n.shopV2) {
+    var owned = (n.owned || []).slice(), pts = n.points || 0, refund = 0;
+    var OLD = { garden:100, morning:120, evening:120, brave:150, selflove:150 };
+    Object.keys(OLD).forEach(function(id){ var i = owned.indexOf('deck:' + id); if (i >= 0) { owned.splice(i, 1); refund += OLD[id]; } });
+    if (OLD[n.activeDeck] !== undefined) { n.activeDeck = 'classic'; n.today = Object.assign({}, n.today, { pos:0 }); }
+    if ((n.freezes || 0) > 0) { if (owned.indexOf('badge:frost') < 0) owned.push('badge:frost'); if (!n.activeBadge) n.activeBadge = 'frost'; }
+    if (refund > 0) { n.notice = { type:'refund', amount:refund }; }
+    n.owned = owned; n.points = pts + refund; n.shopV2 = true;
   }
   return n;
 }
@@ -527,12 +633,13 @@ function normalize(p){
       var last = new Date(y + 'T00:00:00');
       while (d <= last) { missed.push(dkey(d)); d.setDate(d.getDate() + 1); }
     }
-    if (missed.length > 0 && missed.length <= (n.freezes || 0)) {
+    if (missed.length > 0 && missed.length <= (n.freezes || 0) && n.activeBadge === 'frost') {
       n.freezes = n.freezes - missed.length;
       n.frozenDays = (n.frozenDays || []).concat(missed);
       n.lastCompleted = y;
       n.notice = { type:'freeze', count:missed.length };
     } else {
+      if (missed.length > 0 && missed.length <= (n.freezes || 0)) n.notice = { type:'unarmed' };
       n.streak = 0;
     }
   }
@@ -541,6 +648,7 @@ function normalize(p){
 
 /* One heart: +3 points. The third heart finishes the day: +5 bonus, a streak multiplier on the day's total, and any milestone bonus. */
 function applyHeart(p, c, ts){
+  if (p.today.hearts.length >= dailyCap(p)) return {};
   var td = Object.assign({}, p.today, { pos: p.today.pos + 1 });
   var hs = p.today.hearts.concat([{ text:c.text, theme:c.theme }]);
   td.hearts = hs;
@@ -564,6 +672,9 @@ function applyHeart(p, c, ts){
     out.points += extra; out.lifetimePoints += extra;
     out.streak = streak; out.bestStreak = Math.max(p.bestStreak, streak); out.lastCompleted = todayKey();
     out.completedDays = (p.completedDays || []).filter(function(k){ return k !== todayKey(); }).concat([todayKey()]);
+  } else if (p.today.done && p.today.breakdown) {
+    var bd = p.today.breakdown;
+    td.breakdown = Object.assign({}, bd, { extraN:(bd.extraN || 0) + 1, extra:(bd.extra || 0) + HEART_PTS, total:bd.total + HEART_PTS });
   }
   return out;
 }
@@ -571,15 +682,22 @@ function applyHeart(p, c, ts){
 /* ---------- shop catalog ---------- */
 var DECKS = [
   { id:'classic', name:'Classic Mix', blurb:'Ten themes and a thousand affirmations, shuffled fresh each day.', cost:0, hue:['#241150','#f59bb4'] },
-  { id:'garden', name:'Gratitude Garden', blurb:'Appreciation and kindness, for noticing what is already good.', cost:100, hue:['#14523a','#bff0a8'] },
-  { id:'morning', name:'Morning Glow', blurb:'Gentle intentions to start the day well.', cost:120, hue:['#5a2a4a','#ffd98a'] },
-  { id:'evening', name:'Evening Exhale', blurb:'Slow, soft words for winding down.', cost:120, hue:['#0f1f4a','#bba8f7'] },
-  { id:'brave', name:'Brave Heart', blurb:'Courage for the days you need a little push.', cost:150, hue:['#5a1f3a','#ff9a5c'] },
-  { id:'selflove', name:'Self-Love Notes', blurb:'Little love letters to yourself.', cost:150, hue:['#5a1f50','#ff9bbb'] }
+  { id:'soulmate', name:'Manifest Your Soul Mate', blurb:'Call in a love that feels safe, kind and true.', cost:150, hue:['#5a1f50','#ff9bbb'] },
+  { id:'wealth', name:'Wealth & Abundance', blurb:'Open your hands to money, ease and opportunity.', cost:150, hue:['#14523a','#f4cb7e'] },
+  { id:'confidence', name:'Daily Confidence Boost', blurb:'Walk into your day sure of who you are.', cost:120, hue:['#5a1f3a','#ff9a5c'] },
+  { id:'miracle', name:'Miracle Morning Affirmations', blurb:'Powerful intentions for the first hour of your day.', cost:120, hue:['#5a2a4a','#ffd98a'] },
+  { id:'body', name:'Body Positivity & Self Love', blurb:'Kindness for the body that carries you everywhere.', cost:150, hue:['#5a1f50','#ffb08a'] }
 ];
 var PAL_BASE = ['--bg0','--bg1','--bg2','--page','--glowsoft','--glow','--gold','--lav','--btn-a','--btn-b'];
 var PAL_SHARE = ['--sh0','--sh1','--sh2','--sh3'];
-var PALETTE_KEYS = PAL_BASE.concat(PAL_SHARE);
+var PAL_SKIN = ['--text','--muted','--faint','--glass','--glass-b','--card-a','--card-b','--shadow','--heart','--btn-ink','--display'];
+var PALETTE_KEYS = PAL_BASE.concat(PAL_SHARE, PAL_SKIN);
+/* Bold style themes: a full look (colors, fonts, shapes) that stays the same in light and dark mode. */
+function skin(id, name, cost, v, sh){
+  var o = {}; Object.keys(v).forEach(function(k){ o[k] = v[k]; });
+  PAL_SHARE.forEach(function(k, i){ o[k] = sh[i]; });
+  return { name:name, cost:cost, skin:id, dark:o, light:o };
+}
 function pal(name, cost, d, l, sh){
   var dk = {}, lt = {};
   PAL_BASE.forEach(function(k,i){ dk[k] = d[i]; lt[k] = l[i]; });
@@ -607,9 +725,35 @@ var PALETTES = {
   bloom: pal('Midnight Bloom', 200,
     ['#05040f','#1a0f3a','#5b1f6b','#020108','rgba(255,80,190,.38)','#ff5fc0','#f6c1ff','#8f7bff','#ffc2ee','#c06bff'],
     ['#fbeeff','#efd2fb','#dcaaf2','#f1dcfa','rgba(200,80,190,.3)','#c850c0','#8a2f9a','#5a46c8','#f6c8ff','#cf80f0'],
-    ['#0a0620','#2c1060','#7a2a86','#ff8fd0'])
+    ['#0a0620','#2c1060','#7a2a86','#ff8fd0']),
+  deco: skin('deco', 'Art Deco', 250, {
+    '--bg0':'#050a14','--bg1':'#0b1d2c','--bg2':'#123a3c','--page':'#02050a','--glowsoft':'rgba(212,175,55,.3)','--glow':'#d4af37','--gold':'#e0bd4a','--lav':'#3cc2a5',
+    '--btn-a':'#f3dc84','--btn-b':'#c9972b','--btn-ink':'#14100a','--text':'#f7edd0','--muted':'rgba(247,237,208,.74)','--faint':'rgba(224,189,74,.24)',
+    '--glass':'rgba(6,16,24,.62)','--glass-b':'rgba(224,189,74,.6)','--card-a':'rgba(16,40,48,.9)','--card-b':'rgba(6,20,28,.8)','--shadow':'rgba(0,0,0,.7)','--heart':'#ee5a76',
+    '--display':"'Limelight','Poiret One',Georgia,serif" }, ['#050a14','#0b1d2c','#123a3c','#d4af37']),
+  nouveau: skin('nouveau', 'Art Nouveau', 250, {
+    '--bg0':'#f6efd6','--bg1':'#dfe7c4','--bg2':'#b7cf9f','--page':'#e8dfbf','--glowsoft':'rgba(201,138,58,.3)','--glow':'#c98a3a','--gold':'#9a6a14','--lav':'#6a7d3a',
+    '--btn-a':'#ecca7e','--btn-b':'#d0873f','--btn-ink':'#2a2012','--text':'#2c3820','--muted':'rgba(44,56,32,.74)','--faint':'rgba(44,56,32,.15)',
+    '--glass':'rgba(255,251,234,.66)','--glass-b':'rgba(130,105,40,.5)','--card-a':'rgba(255,252,238,.94)','--card-b':'rgba(246,237,206,.72)','--shadow':'rgba(80,70,30,.38)','--heart':'#c2475b',
+    '--display':"'Cormorant Garamond','Fraunces',Georgia,serif" }, ['#34421f','#52652d','#8a8a3e','#d9b45a']),
+  memphis: skin('memphis', 'Memphis', 300, {
+    '--bg0':'#2fd1c1','--bg1':'#33c8dc','--bg2':'#33c8dc','--page':'#1aa89a','--glowsoft':'rgba(0,0,0,0)','--glow':'#ff3d8b','--gold':'#ff3d8b','--lav':'#5a3df0',
+    '--btn-a':'#ffd23f','--btn-b':'#ff7ab8','--btn-ink':'#111111','--text':'#111111','--muted':'rgba(17,17,17,.76)','--faint':'rgba(17,17,17,.2)',
+    '--glass':'rgba(255,255,255,.95)','--glass-b':'#111111','--card-a':'#fff4c2','--card-b':'#ffe9a0','--shadow':'#111111','--heart':'#ff3d8b',
+    '--display':"'Bowlby One','Arial Black',Impact,sans-serif" }, ['#5a3df0','#c2288f','#ff6a5c','#ffd23f']),
+  frutiger: skin('frutiger', 'Frutiger Aero', 300, {
+    '--bg0':'#3fb6f5','--bg1':'#8fe3f2','--bg2':'#b6f08a','--page':'#5cc4ee','--glowsoft':'rgba(255,255,255,.6)','--glow':'#2fd0ff','--gold':'#0a7cc4','--lav':'#1c6fd6',
+    '--btn-a':'#8cf07a','--btn-b':'#27b9ee','--btn-ink':'#06304a','--text':'#08334d','--muted':'rgba(8,51,77,.78)','--faint':'rgba(8,51,77,.16)',
+    '--glass':'rgba(255,255,255,.5)','--glass-b':'rgba(255,255,255,.95)','--card-a':'rgba(255,255,255,.82)','--card-b':'rgba(255,255,255,.4)','--shadow':'rgba(10,90,140,.4)','--heart':'#ff4f81',
+    '--display':"'Nunito','Trebuchet MS',Verdana,sans-serif" }, ['#1e90e8','#3cc0f0','#6bd9a0','#c4f27a']),
+  y2k: skin('y2k', 'Y2K', 300, {
+    '--bg0':'#e4ecff','--bg1':'#d9c9ff','--bg2':'#ffc4ea','--page':'#cdbcf0','--glowsoft':'rgba(255,47,164,.28)','--glow':'#ff2fa4','--gold':'#d6168a','--lav':'#2f6bff',
+    '--btn-a':'#ff8ee0','--btn-b':'#7a9bff','--btn-ink':'#190a3a','--text':'#1a1245','--muted':'rgba(26,18,69,.74)','--faint':'rgba(26,18,69,.14)',
+    '--glass':'rgba(255,255,255,.55)','--glass-b':'rgba(255,255,255,.95)','--card-a':'rgba(255,255,255,.9)','--card-b':'rgba(220,230,255,.55)','--shadow':'rgba(80,40,160,.4)','--heart':'#ff2fa4',
+    '--display':"'Audiowide','Orbitron',Verdana,sans-serif" }, ['#2f2fa8','#8a3df0','#ff4fb8','#9fd0ff'])
 };
 var BADGES = [
+  { id:'frost', name:'Frost Shield', icon:'snow', grad:['#e3f4ff','#8fc7ff'], cost:60, freeze:true },
   { id:'sunrise', name:'Sunrise Pin', icon:'sun', grad:['#ffe7a8','#f59bb4'], cost:40 },
   { id:'sprout', name:'Little Sprout', icon:'leaf', grad:['#d9f7b8','#7fd6a0'], cost:60 },
   { id:'moon', name:'Moonlit', icon:'moon', grad:['#d8ccff','#8d7cf0'], cost:60 },
@@ -815,7 +959,13 @@ function Chips(props){
 function Notices(props){
   var s = props.s, update = props.update, list = [];
   if (s.notice && s.notice.type === 'freeze') {
-    list.push(html`<div key="n" className="notice glass" role="status"><span className="ic ice"><${Icon} n="snow" size=${17}/></span><span>${s.notice.count > 1 ? s.notice.count + ' streak freezes were used' : 'A streak freeze was used'} to keep your ${s.streak}-day streak alive.</span><button type="button" onClick=${function(){ update({ notice:null }); }}>Got it</button></div>`);
+    list.push(html`<div key="n" className="notice glass" role="status"><span className="ic ice"><${Icon} n="snow" size=${17}/></span><span>${s.notice.count > 1 ? s.notice.count + ' Frost Shield charges were used' : 'A streak freeze was used'} to keep your ${s.streak}-day streak alive.</span><button type="button" onClick=${function(){ update({ notice:null }); }}>Got it</button></div>`);
+  }
+  if (s.notice && s.notice.type === 'refund') {
+    list.push(html`<div key="r" className="notice glass" role="status"><span className="ic"><${JoyCoin} size=${22}/></span><span>The old decks have been replaced with new ones. We returned ${s.notice.amount} Joy Points so you can pick your favorites.</span><button type="button" className="go" onClick=${function(){ update({ notice:null }); props.onShop(); }}>Shop</button><button type="button" onClick=${function(){ update({ notice:null }); }}>Later</button></div>`);
+  }
+  if (s.notice && s.notice.type === 'unarmed') {
+    list.push(html`<div key="u" className="notice glass" role="status"><span className="ic ice"><${Icon} n="snow" size=${17}/></span><span>Your streak reset because the Frost Shield badge was not worn. Wear it to arm your charges next time.</span><button type="button" onClick=${function(){ update({ notice:null }); }}>Got it</button></div>`);
   }
   if (s.welcome > 0) {
     list.push(html`<div key="w" className="notice glass" role="status"><span className="ic"><${JoyCoin} size=${22}/></span><span>Welcome gift: ${s.welcome} Joy Points for the hearts you already collected. Spend them in the Joy Shop.</span><button type="button" className="go" onClick=${function(){ update({ welcome:0 }); props.onShop(); }}>Visit shop</button><button type="button" onClick=${function(){ update({ welcome:0 }); }} aria-label="Dismiss">Later</button></div>`);
@@ -877,7 +1027,7 @@ function Session(props){
       setTimeout(function(){ setFlies(function(x){ return x.filter(function(y){ return y.id !== fly.id; }); }); }, 1800);
     }
     // the heart that finishes the day waits a little longer so the coins can land on the balance
-    setTimeout(function(){ commit(dir>0, c); busy.current = false; }, dir>0 ? (hearts.length >= 2 ? 1000 : 700) : 400);
+    setTimeout(function(){ commit(dir>0, c); busy.current = false; }, dir>0 ? (hearts.length === 2 && !s.today.done ? 1000 : 700) : 400);
   };
 
   useEffect(function(){
@@ -914,7 +1064,8 @@ function Session(props){
   };
 
   var name = s.name || 'Friend';
-  var sub = s.mantra ? '“'+s.mantra+'”' : hello(now)+'. Find 3 that feel like you.';
+  var cap = dailyCap(s), more = !!(s.today.done && s.today.more), goal = more ? cap : 3;
+  var sub = more ? 'Bonus round. Keep the joy flowing.' : (s.mantra ? '“'+s.mantra+'”' : hello(now)+'. Find 3 that feel like you.');
   var left = fmtCountdown(msToMidnight(now));
 
   return html`<div className="view">
@@ -924,8 +1075,8 @@ function Session(props){
     </div>
     <${Notices} s=${s} update=${update} onShop=${props.onShop}/>
     <div className="progress glass">
-      <div className="slots" aria-hidden="true">${[0,1,2].map(function(i){ return html`<span key=${i} className=${'slot'+(i<hearts.length?' on':'')}><${Icon} n="heart" size=${22} fill="currentColor"/></span>`; })}</div>
-      <span className="txt" aria-live="polite">${hearts.length} of 3 hearts collected</span>
+      <div className=${'slots'+(goal > 5 ? ' tight' : '')} aria-hidden="true">${Array.from({ length:goal }, function(_, i){ return i; }).map(function(i){ return html`<span key=${i} className=${'slot'+(i<hearts.length?' on':'')}><${Icon} n="heart" size=${goal > 5 ? 17 : 22} fill="currentColor"/></span>`; })}</div>
+      <span className="txt" aria-live="polite">${hearts.length} of ${goal} hearts${more ? '' : ' collected'}</span>
       <span className="ends"><${Icon} n="clock" size=${13}/>${left}</span>
     </div>
     <div className="stage">
@@ -959,12 +1110,13 @@ function Session(props){
       <button type="button" key=${'h'+pulse} className="act" onClick=${function(){ fling(1); }} aria-label="Find joy in this affirmation"><span className=${'heartbtn'+(pulse?' pulse':'')}><${Icon} n="heart" size=${36} fill="currentColor"/></span>Find Joy</button>
     </div>
     <p className="hint">Swipe right to heart it, left to pass.</p>
+    ${more ? html`<button type="button" className="linkbtn" style=${{ alignSelf:'center' }} onClick=${function(){ update({ today:Object.assign({}, s.today, { more:false }) }); }}>Finish for today</button>` : null}
   </div>`;
 }
 
 /* ---------- completion ---------- */
 function Complete(props){
-  var s = props.s, now = props.now, hearts = s.today.hearts, update = props.update;
+  var s = props.s, now = props.now, hearts = s.today.hearts, update = props.update, cap = dailyCap(s), left = cap - hearts.length;
   var arcs = [50,80,110,140,170].map(function(r,i){ return html`<path key=${i} d=${'M'+(170-r)+' 190a'+r+' '+r+' 0 0 1 '+(2*r)+' 0'} fill="none" stroke="rgba(255,236,190,.4)" strokeWidth="1"/>`; });
   var name = s.name || 'Friend';
   return html`<div className="view">
@@ -974,13 +1126,16 @@ function Complete(props){
     </div>
     <${Notices} s=${s} update=${update} onShop=${props.onShop}/>
     ${s.today.breakdown ? html`<${Reward} b=${s.today.breakdown} onShop=${props.onShop}/>` : null}
+    ${left > 0
+      ? html`<div className="morecard glass"><div className="bvis" aria-hidden="true">${left}</div><div><b>${left} bonus ${left === 1 ? 'heart' : 'hearts'} left today</b><p>Each one earns +${HEART_PTS} Joy Points.</p></div><button type="button" className="btn btn-primary" onClick=${function(){ update({ today:Object.assign({}, s.today, { more:true }) }); }}>Keep swiping</button></div>`
+      : (cap === 3 ? html`<button type="button" className="btn btn-ghost" onClick=${props.onShop}><${Icon} n="sparkles" size=${16}/>Want more affirmations a day? Unlock Boosts</button>` : null)}
     <div className="share" id="share-card">
       <svg className="deco" viewBox="0 0 340 190" aria-hidden="true"><circle cx="170" cy="190" r="34" fill="rgba(255,226,160,.6)"/>${arcs}</svg>
       <span className="tw" style=${{ left:'21%', top:'15%', animationDelay:'0s' }} aria-hidden="true"><${Icon} n="star" size=${10} fill="currentColor"/></span>
       <span className="tw" style=${{ right:'19%', top:'21%', animationDelay:'1.2s' }} aria-hidden="true"><${Icon} n="star" size=${13} fill="currentColor"/></span>
       <span className="tw" style=${{ left:'9%', top:'44%', animationDelay:'2.1s' }} aria-hidden="true"><${Icon} n="star" size=${9} fill="currentColor"/></span>
       <span className="tw" style=${{ right:'8%', top:'52%', animationDelay:'.6s' }} aria-hidden="true"><${Icon} n="star" size=${11} fill="currentColor"/></span>
-      <div className="affs">${hearts.map(function(h, i){
+      <div className="affs">${hearts.slice(0, 3).map(function(h, i){
         return html`<div key=${i} className="affwrap">${i > 0 ? html`<div className="orn" aria-hidden="true"><${Icon} n="star" size=${10} fill="currentColor"/></div>` : null}<p className="shaff">${h.text}</p></div>`;
       })}</div>
       <div className="foot"><span className="chip"><${Icon} n="flame" size=${13} fill="currentColor"/>Day ${s.streak} streak</span><span>${prettyDate(todayKey(new Date(now)), { weekday:'short', month:'short', day:'numeric' })}</span></div>
@@ -1014,6 +1169,7 @@ function Reward(props){
   ];
   if (b.multBonus > 0) rows.push({ key:'m', label:'Streak ×'+b.mult+' · day '+b.streak, val:b.multBonus });
   if (b.milestone > 0) rows.push({ key:'s', label:b.streak+'-day milestone', val:b.milestone, star:true });
+  if (b.extra > 0) rows.push({ key:'x', label:'Bonus hearts × '+b.extraN, val:b.extra });
   var step = .45, first = .35;
   var total = useCount(b.total, { from:0, delay:(first + rows.length * step) * 1000, dur:1000 });
   var unlocked = BADGES.filter(function(x){ return x.req === b.streak; })[0];
@@ -1034,11 +1190,12 @@ function Reward(props){
 /* ---------- joy shop ---------- */
 function Shop(props){
   var s = props.s;
-  var t1 = useState('freeze'), sub = t1[0], setSub = t1[1];
+  var t1 = useState('boosts'), sub = t1[0], setSub = t1[1];
   var t2 = useState(null), confirmKey = t2[0], setConfirm = t2[1];
   var t3 = useState(null), msg = t3[0], setMsg = t3[1];
   var t4 = useState(null), flash = t4[0], setFlash = t4[1];
   var bal = useCount(s.points || 0, { dur:900 });
+  var cap = dailyCap(s);
   useEffect(function(){ if (!confirmKey) return; var id = setTimeout(function(){ setConfirm(null); }, 4000); return function(){ clearTimeout(id); }; }, [confirmKey]);
   useEffect(function(){ if (!msg) return; var id = setTimeout(function(){ setMsg(null); }, 3500); return function(){ clearTimeout(id); }; }, [msg]);
   useEffect(function(){ if (!flash) return; var id = setTimeout(function(){ setFlash(null); }, 1400); return function(){ clearTimeout(id); }; }, [flash]);
@@ -1048,35 +1205,39 @@ function Shop(props){
   var purchase = function(kind, id, cost, name){
     props.onBuy(kind, id, cost);
     setConfirm(null); setFlash(kind + ':' + id);
-    setMsg(kind === 'freeze' ? 'Streak freeze added.' : 'Unlocked ' + name + ' and applied.');
+    setMsg(kind === 'freeze' ? 'Frost Shield charged and worn. Your streak is protected.' : kind === 'boost' ? name + ' unlocked. You can now heart up to ' + id + ' a day.' : 'Unlocked ' + name + ' and applied.');
   };
   var buyBtn = function(kind, id, cost, name, opts){
     opts = opts || {};
     var key = kind + ':' + id;
     if (opts.locked) return html`<span className="lockline"><${Icon} n="lock" size=${14}/>${opts.locked}</span>`;
-    if (kind !== 'freeze' && owns(key)) {
+    if (kind === 'boost' && owns(key)) return html`<button type="button" className="btn btn-ghost sbtn on" disabled><${Icon} n="check" size=${16}/>Active</button>`;
+    if (kind !== 'freeze' && kind !== 'boost' && owns(key)) {
       var on = !!opts.active;
       var label = kind === 'badge' ? (on ? 'Remove' : 'Wear') : (on ? 'In use' : 'Use');
       return html`<button type="button" className=${'btn btn-ghost sbtn'+(on ? ' on' : '')} disabled=${on && kind !== 'badge'} onClick=${function(){ props.onEquip(kind, id); }}>${on && kind !== 'badge' ? html`<${Icon} n="check" size=${16}/>` : null}${label}</button>`;
     }
-    if (kind === 'freeze' && (s.freezes || 0) >= FREEZE_MAX) return html`<button type="button" className="btn btn-ghost sbtn" disabled>Fully stocked</button>`;
+    if (kind === 'freeze' && (s.freezes || 0) >= FREEZE_MAX) return html`<button type="button" className="btn btn-ghost sbtn" disabled>Fully charged</button>`;
     if (points < cost) return html`<button type="button" className="btn btn-ghost sbtn" disabled><${JoyCoin} size=${16}/>Need ${cost - points} more</button>`;
     if (confirmKey === key) return html`<button type="button" className="btn btn-primary sbtn" onClick=${function(){ purchase(kind, id, cost, name); }}>Confirm · ${cost}</button>`;
-    return html`<button type="button" className="btn btn-ghost sbtn" onClick=${function(){ setConfirm(key); }}><${JoyCoin} size=${16}/>${cost}</button>`;
+    return html`<button type="button" className="btn btn-ghost sbtn" onClick=${function(){ setConfirm(key); }}>${opts.label ? opts.label + ' · ' : ''}<${JoyCoin} size=${16}/>${cost}</button>`;
   };
   var cls = function(kind, id, active){ return 'item glass' + (flash === kind + ':' + id ? ' bought' : '') + (active ? ' active' : ''); };
 
   var panel;
-  if (sub === 'freeze') {
-    panel = html`<div className="panel" key="freeze">
-      <div className=${cls('freeze', 'freeze', false)}>
-        <div className="irow">
-          <div className="fvis" aria-hidden="true"><${Icon} n="snow" size=${30}/></div>
-          <div className="ibody"><h3>Streak Freeze</h3><p>Covers one missed day so your streak survives. It is used automatically.</p><p className="fine">You hold ${s.freezes || 0} of ${FREEZE_MAX}.</p></div>
-        </div>
-        ${buyBtn('freeze', 'freeze', FREEZE_COST, 'Streak Freeze')}
-      </div>
-      <p className="fine">Days saved by a freeze show in ice blue on your stats calendar.</p>
+  if (sub === 'boosts') {
+    panel = html`<div className="panel" key="boosts">
+      <p className="fine">Your daily goal and streak still need just 3 hearts. Boosts let you keep swiping after that, and every bonus heart earns +${HEART_PTS} Joy Points. You can heart up to <b>${cap}</b> a day right now.</p>
+      ${[5, 7].map(function(n){
+        var need = n === 7 && !owns('boost:5'), nm = n === 5 ? 'Joy Boost' : 'Super Joy Boost';
+        return html`<div key=${n} className=${cls('boost', String(n), cap === n)}>
+          <div className="irow">
+            <div className="bvis" aria-hidden="true">${n}</div>
+            <div className="ibody"><h3>${nm}</h3><p>Heart up to ${n} affirmations every day. That is ${n - 3} bonus ${n - 3 === 1 ? 'heart' : 'hearts'} after your daily goal.</p><p className="fine">Up to +${(n - 3) * HEART_PTS} extra Joy Points a day.</p></div>
+          </div>
+          ${buyBtn('boost', String(n), BOOST_COST[n], nm, { locked: need ? 'Unlock Joy Boost first' : null })}
+        </div>`;
+      })}
     </div>`;
   } else if (sub === 'decks') {
     panel = html`<div className="panel" key="decks">${DECKS.map(function(d){
@@ -1091,34 +1252,55 @@ function Shop(props){
       </div>`;
     })}</div>`;
   } else if (sub === 'themes') {
-    panel = html`<div className="panel" key="themes"><div className="grid2">${Object.keys(PALETTES).map(function(id){
+    var tile = function(id){
       var p = PALETTES[id], v = p.dark, active = (s.activePalette || 'sunrise') === id;
       return html`<div key=${id} className=${cls('theme', id, active)+' tile2'}>
-        <div className="swatch" style=${{ background:'radial-gradient(80% 60% at 50% 100%,'+v['--glow']+'aa,transparent 70%),linear-gradient(170deg,'+v['--bg0']+','+v['--bg1']+' 55%,'+v['--bg2']+')' }} aria-hidden="true"><i style=${{ background:v['--gold'] }}></i></div>
+        <div className="swatch" style=${{ background:'radial-gradient(80% 60% at 50% 100%,'+v['--glow']+'aa,transparent 70%),linear-gradient(170deg,'+v['--bg0']+','+v['--bg1']+' 55%,'+v['--bg2']+')' }} aria-hidden="true">${p.skin ? html`<b className="swlabel" style=${{ fontFamily:v['--display'], color:v['--text'] }}>Aa</b>` : null}<i style=${{ background:v['--gold'] }}></i></div>
         <h3>${p.name}</h3>
         ${buyBtn('theme', id, p.cost, p.name, { active:active })}
       </div>`;
-    })}</div><p className="fine">Themes recolor the whole app and your shareable card. They work in light and dark mode.</p></div>`;
+    };
+    var ids = Object.keys(PALETTES);
+    panel = html`<div className="panel" key="themes">
+      <span className="eyebrow">Soft glow</span>
+      <div className="grid2">${ids.filter(function(i){ return !PALETTES[i].skin; }).map(tile)}</div>
+      <span className="eyebrow grouph">Bold styles</span>
+      <div className="grid2">${ids.filter(function(i){ return !!PALETTES[i].skin; }).map(tile)}</div>
+      <p className="fine">Soft glow themes follow light and dark mode and recolor your share card. Bold styles bring their own fonts, shapes and look, so they stay the same in either mode.</p>
+    </div>`;
   } else {
-    panel = html`<div className="panel" key="badges"><div className="grid2">${BADGES.map(function(b){
-      var locked = b.req && (s.bestStreak || 0) < b.req, active = s.activeBadge === b.id;
-      return html`<div key=${b.id} className=${cls('badge', b.id, active)+' tile2'}>
-        <div className="medalrow"><${BadgeMedal} id=${b.id} size=${60} locked=${!!locked}/></div>
-        <h3>${b.name}</h3>
-        ${b.req ? html`<p className="fine">${locked ? 'Unlocks at a '+b.req+'-day streak' : 'Streak badge earned'}</p>` : null}
-        ${buyBtn('badge', b.id, b.cost, b.name, { active:active, locked: locked ? 'Reach a '+b.req+'-day streak (best: '+(s.bestStreak || 0)+')' : null })}
-      </div>`;
-    })}</div><p className="fine">Your badge appears next to your name on the Today tab and on your profile.</p></div>`;
+    var worn = s.activeBadge === 'frost', held = s.freezes || 0;
+    panel = html`<div className="panel" key="badges">
+      <div className=${cls('freeze', 'freeze', worn)}>
+        <div className="irow">
+          <${BadgeMedal} id="frost" size=${58}/>
+          <div className="ibody"><h3>Frost Shield</h3><p>Wear this badge to protect your streak. If you miss a day, one charge melts away and your streak survives.</p><p className="fine">${worn && held > 0 ? 'Armed and protecting your streak. ' : ''}Charges: ${held} of ${FREEZE_MAX}</p></div>
+        </div>
+        ${buyBtn('freeze', 'freeze', FREEZE_COST, 'Frost Shield', { label:'Add a charge' })}
+        ${owns('badge:frost') ? html`<button type="button" className="btn btn-ghost sbtn" onClick=${function(){ props.onEquip('badge', 'frost'); }}>${worn ? 'Take off (streak unprotected)' : 'Wear to arm'}</button>` : null}
+      </div>
+      <p className="fine">Days saved by a charge show in ice blue on your stats calendar. Wearing a different badge turns the shield off, so keep it on when you want protection.</p>
+      <div className="grid2">${BADGES.filter(function(b){ return !b.freeze; }).map(function(b){
+        var locked = b.req && (s.bestStreak || 0) < b.req, active = s.activeBadge === b.id;
+        return html`<div key=${b.id} className=${cls('badge', b.id, active)+' tile2'}>
+          <div className="medalrow"><${BadgeMedal} id=${b.id} size=${60} locked=${!!locked}/></div>
+          <h3>${b.name}</h3>
+          ${b.req ? html`<p className="fine">${locked ? 'Unlocks at a '+b.req+'-day streak' : 'Streak badge earned'}</p>` : null}
+          ${buyBtn('badge', b.id, b.cost, b.name, { active:active, locked: locked ? 'Reach a '+b.req+'-day streak (best: '+(s.bestStreak || 0)+')' : null })}
+        </div>`;
+      })}</div>
+      <p className="fine">Your badge appears next to your name on the Today tab and on your profile.</p>
+    </div>`;
   }
 
-  var tabs = [['freeze','Freeze'],['decks','Decks'],['themes','Themes'],['badges','Badges']];
+  var tabs = [['boosts','Boosts'],['decks','Decks'],['themes','Themes'],['badges','Badges']];
   return html`<div className="view">
-    <div><h1 className="greet">Joy Shop</h1><p className="sub">Spend your Joy Points on little upgrades.</p></div>
+    <div><h1 className="greet">Joy Shop</h1><p className="sub">Your joy adds up. Spend it on whatever makes your days glow.</p></div>
     <div className="wallet glass">
       <div><span className="eyebrow">Your balance</span>
         <div className="wnum"><${JoyCoin} size=${38}/><span aria-live="polite">${bal}</span></div>
         <span className="fine">${s.lifetimePoints || 0} Joy Points earned all-time</span></div>
-      <div className="wfz glass" aria-label=${(s.freezes || 0)+' streak freezes held'}><${Icon} n="snow" size=${16}/>${s.freezes || 0}</div>
+      <div className="wfz glass" aria-label=${held0(s)+' frost shield charges held'}><${Icon} n="snow" size=${16}/>${s.freezes || 0}</div>
     </div>
     <details className="how glass">
       <summary>How Joy Points work</summary>
@@ -1127,6 +1309,7 @@ function Shop(props){
         <li>Finish 3 hearts in a day: +${DAILY_PTS} bonus.</li>
         <li>Streak multiplier on that day's total: ×1.5 from day 3, ×2 from day 7, ×3 from day 14, ×5 from day 30.</li>
         <li>Milestone bonuses: day 3 +50, day 7 +100, day 30 +500, day 100 +2,000.</li>
+        <li>Boosts: keep swiping after your 3rd heart, up to your daily limit. Each bonus heart earns +${HEART_PTS}.</li>
       </ul>
     </details>
     <div className="seg four glass" role="group" aria-label="Shop sections">
@@ -1136,6 +1319,7 @@ function Shop(props){
     ${panel}
   </div>`;
 }
+function held0(s){ return s.freezes || 0; }
 
 /* ---------- profile ---------- */
 function Profile(props){
@@ -1396,8 +1580,10 @@ function App(){
     var root = document.documentElement;
     var apply = function(){
       PALETTE_KEYS.forEach(function(k){ root.style.removeProperty(k); });
+      root.removeAttribute('data-skin');
       var p = PALETTES[s.activePalette || 'sunrise'];
       if (!p || s.activePalette === 'sunrise' || !p.light) return;
+      if (p.skin) root.setAttribute('data-skin', p.skin);
       var dark = s.theme === 'dark' || (s.theme !== 'light' && (!window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches));
       var vals = dark ? p.dark : p.light;
       Object.keys(vals).forEach(function(k){ root.style.setProperty(k, vals[k]); });
@@ -1430,6 +1616,15 @@ function App(){
       if (kind === 'freeze') {
         if ((p.freezes || 0) >= FREEZE_MAX) return {};
         out.freezes = (p.freezes || 0) + 1;
+        out.owned = (p.owned || []).indexOf('badge:frost') >= 0 ? p.owned : (p.owned || []).concat(['badge:frost']);
+        out.activeBadge = 'frost';
+        return out;
+      }
+      if (kind === 'boost') {
+        var bk = 'boost:' + id;
+        if ((p.owned || []).indexOf(bk) >= 0) return {};
+        if (id === '7' && (p.owned || []).indexOf('boost:5') < 0) return {};
+        out.owned = (p.owned || []).concat([bk]);
         return out;
       }
       var key = kind + ':' + id;
@@ -1457,7 +1652,7 @@ function App(){
       ? html`<${Onboarding} onDone=${onDone}/>`
       : html`<main className="screen">
           ${tab === 'today'
-            ? (s.today.done ? html`<${Complete} key="done" s=${s} now=${now} update=${update} onShop=${goShop}/>` : html`<${Session} key="session" s=${s} update=${update} now=${now} onShop=${goShop}/>`)
+            ? ((s.today.done && !(s.today.more && s.today.hearts.length < dailyCap(s))) ? html`<${Complete} key="done" s=${s} now=${now} update=${update} onShop=${goShop}/>` : html`<${Session} key="session" s=${s} update=${update} now=${now} onShop=${goShop}/>`)
             : tab === 'shop'
               ? html`<${Shop} key="shop" s=${s} onBuy=${buy} onEquip=${equip}/>`
               : tab === 'stats'
