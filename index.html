@@ -1104,7 +1104,7 @@ function Session(props){
 
   var name = s.name || 'Friend';
   var cap = dailyCap(s), more = !!(s.today.done && s.today.more), goal = more ? cap : GOAL;
-  var sub = more ? 'Bonus round. Keep the joy flowing.' : (s.mantra ? '“'+s.mantra+'”' : hello(now)+'. Find '+GOAL+' that feel like you.');
+  var sub = more ? 'Bonus round. Keep the joy flowing.' : (s.mantra ? '“'+s.mantra+'”' : hello(now)+'. Find '+GOAL+' phrases that inspire you.');
   var left = fmtCountdown(msToMidnight(now));
 
   return html`<div className="view">
