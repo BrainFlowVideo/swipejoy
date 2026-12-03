@@ -182,6 +182,7 @@ button{cursor:pointer}
 .act{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted);background:none;border:0;padding:0}
 .passbtn{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:var(--text);margin-top:12px;transition:transform .15s}
 .heartbtn{width:84px;height:84px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#ff9bb9,#f0527f);box-shadow:0 18px 34px -12px #f0527f,inset 0 2px 0 rgba(255,255,255,.4);transition:transform .15s}
+.act-joy{font-size:14px;font-weight:800;color:var(--text)}
 .heartbtn.pulse{animation:hbeat .55s ease}
 .act:active .passbtn,.act:active .heartbtn{transform:scale(.92)}
 @keyframes hbeat{0%{transform:scale(1)}30%{transform:scale(1.22)}60%{transform:scale(.94)}100%{transform:scale(1)}}
@@ -1144,8 +1145,8 @@ function Session(props){
       </div>
     </div>
     <div className="actions">
-      <button type="button" className="act" onClick=${function(){ fling(-1); }} aria-label="Pass to the next affirmation"><span className="passbtn glass"><${Icon} n="x" size=${24}/></span>Next</button>
-      <button type="button" key=${'h'+pulse} className="act" onClick=${function(){ fling(1); }} aria-label="Find joy in this affirmation"><span className=${'heartbtn'+(pulse?' pulse':'')}><${Icon} n="heart" size=${36} fill="currentColor"/></span>Find Joy</button>
+      <button type="button" className="act" onClick=${function(){ fling(-1); }} aria-label="Pass to the next affirmation"><span className="passbtn glass"><${Icon} n="x" size=${24}/></span>Pass</button>
+      <button type="button" key=${'h'+pulse} className="act act-joy" onClick=${function(){ fling(1); }} aria-label="Find joy in this affirmation"><span className=${'heartbtn'+(pulse?' pulse':'')}><${Icon} n="heart" size=${36} fill="currentColor"/></span>Find Joy</button>
     </div>
     <p className="hint">Swipe right to heart it, left to pass.</p>
     ${more ? html`<button type="button" className="linkbtn" style=${{ alignSelf:'center' }} onClick=${function(){ update({ today:Object.assign({}, s.today, { more:false }) }); }}>Finish for today</button>` : null}
